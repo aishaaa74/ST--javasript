@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Погода</title>
+  <style>
+    .city, .temp {
+      opacity: 1;
+      transition: opacity 0.3s ease;
+      font-size: 24px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <input type="text" class="cityName" placeholder="Введите город и нажмите Enter" />
+  <div class="city"></div>
+  <div class="temp"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cityInput = document.querySelector('.cityName');
+      const cityOutput = document.querySelector('.city');
+      const tempOutput = document.querySelector('.temp');
+
+      if (!cityInput || !cityOutput || !tempOutput) return;
+
+      const API_KEY = 'e917d9c942bb3c7f4fe72e48c088d161'; 
+      const API_URL = 'https://api.openweathermap.org/data/2.5/weather';
+
+      const getWeather = async (city) => {
+        try {
+          const res = await fetch(`${API_URL}?q=${city}&appid=${API_KEY}&units=metric&lang=ru`);
+          if (!res.ok) throw new Error('Город не найден');
+
+          const data = await res.json();
+          cityOutput.style.opacity = '0';
+          tempOutput.style.opacity = '0';
+
+          setTimeout(() => {
+            cityOutput.textContent = data.name;
+            tempOutput.textContent = `${Math.round(data.main.temp)}°C`;
+            cityOutput.style.opacity = '1';
+            tempOutput.style.opacity = '1';
+          }, 300);
+
+        } catch (error) {
+          cityOutput.textContent = 'Ошибка';
+          tempOutput.textContent = 'Город не найден';
+          cityOutput.style.opacity = '1';
+          tempOutput.style.opacity = '1';
+          console.error(error);
+        }
+      };
+
+      cityInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && cityInput.value.trim()) {
+          getWeather(cityInput.value.trim());
+        }
+      });
+
+      getWeather('Bishkek');
+    });
+  </script>
+</body>
+</html>
