@@ -8,7 +8,7 @@ window.requestAnimFrame = () => {
 
 function init(elemId) {
     let canvas = document.getElementById(elemId),
-        c = canvas.getContext("2d"),``
+        c = canvas.getContext("2d"),
         w = (canvas.width = window.innerWidth),
         h = (canvas.height = window.innerHeight);
     c.fillStyle = "rgba(30,30,30,1)";
